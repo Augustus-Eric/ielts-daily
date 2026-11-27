@@ -218,7 +218,61 @@ footer { border-top: 1px solid var(--edge); padding-block: 1rem 1.8rem; color: v
   function remember(id, grade) { const old=state.reviews[id]||{step:0}; const mins={again:10,hard:1440,good:4320,easy:10080}; state.reviews[id]={step:grade==='again'?0:Math.min(old.step+1,8), due:Date.now()+mins[grade]*60000, last:Date.now(), grade}; save(); }
   function renderReview(panel) { const list=due(); if(!list.length) { panel.innerHTML='<h2>间隔复习</h2><p class="empty">今天没有到期词汇。完成听写或词卡后，系统会按你的自评安排下次复习。</p>'; return; } const w=list[0]; panel.innerHTML='<h2>间隔复习</h2><p>'+list.length+' 个词待复习 · 根据你的选择自动安排下一次</p><article class="practice-card"><p class="eyebrow">'+esc(w.ipa)+'</p><h3 lang="en">'+esc(w.word)+'</h3><p><strong>'+esc(w.zh)+'</strong></p><p lang="en">'+esc(w.example)+'</p><p>'+esc(w.translation)+'</p><div class="grade-row"><button data-review="again">忘记了<br><small>10 分钟后</small></button><button data-review="hard">有点难<br><small>1 天后</small></button><button data-review="good">掌握了<br><small>3 天后</small></button><button data-review="easy">很熟悉<br><small>7 天后</small></button></div></article>'; }
   function speak(text) { if(!('speechSynthesis' in window)) return alert('当前浏览器不支持语音合成。'); const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.82; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-  function renderDictation(panel) { const w=words[Math.floor(Math.random()*words.length)]; panel.innerHTML='<h2>美式发音听写</h2><p>先听发音，再输入英文拼写。语音由你的浏览器提供，效果会因设备而异。</p><article class="practice-card" data-dictation="'+w.id+'"><p class="eyebrow">提示：'+esc(w.zh)+' · '+esc(w.ipa)+'</p><button class="speak" data-speak="'+esc(w.word)+'">▶ 播放美式发音</button><label>你的答案 <input autocomplete="off" data-spell placeholder="输入英文拼写"></label><button class="primary" data-check-spell>检查并安排复习</button><p aria-live="polite" data-spell-result></p></article>'; }
+  let drill;
+  function startDrill(pool) {
+    const queue = [...pool];
+    for (let i=queue.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [queue[i],queue[j]]=[queue[j],queue[i]];
+    }
+    drill={queue:queue.slice(0,10),index:0,wrong:[],feedback:'',draft:''};
+  }
+  function renderDictation(panel) {
+    if (!drill) startDrill(words);
+    const w=drill.queue[drill.index];
+    if (!w) {
+      panel.innerHTML='<h2>本轮完成</h2><p>答对 '+(drill.queue.length-drill.wrong.length)+' / '+drill.queue.length+' 个词</p>'+
+        (drill.wrong.length?'<button data-drill="retry">重练错词（'+drill.wrong.length+'）</button> ':'')+'<button data-drill="restart">开始新一轮</button>';
+      return;
+    }
+    panel.innerHTML='<h2>单词听写</h2><article class="practice-card"><p>第 '+(drill.index+1)+' / '+drill.queue.length+' 词</p>'+
+      '<button data-drill="play">▶ 播放 / 重听</button> <button data-drill="slow">慢速播放</button><p role="status" data-audio></p>'+
+      '<details><summary>查看提示</summary><p>'+esc(w.zh)+' · /'+esc(w.ipa)+'/</p></details>'+
+      '<form data-drill-form><label>英文拼写<input lang="en" autocapitalize="none" spellcheck="false" autocomplete="off" required data-drill-input value="'+esc(drill.draft)+'" '+(drill.feedback?'readonly':'')+'></label>'+
+      '<button class="primary">'+(drill.feedback?'下一个':'检查拼写')+'</button></form><p role="status">'+esc(drill.feedback)+'</p></article>';
+  }
+  const drillPanel=document.querySelector('[data-v3-panel="dictation"]');
+  drillPanel.addEventListener('input',e=>{if(e.target.hasAttribute('data-drill-input')) drill.draft=e.target.value;});
+  drillPanel.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(drill.feedback){drill.index++;drill.feedback='';drill.draft='';}
+    else {
+      const w=drill.queue[drill.index];
+      const norm=s=>s.trim().toLowerCase().split(/\s+/).join(' ');
+      if(!norm(drill.draft))return;
+      const ok=norm(drill.draft)===norm(w.word);
+      if(!ok)drill.wrong.push(w);
+      remember(w.id,ok?'good':'again');
+      drill.feedback=(ok?'正确！':'正确拼写是 '+w.word+'。')+' '+w.zh;
+    }
+    renderDictation(drillPanel);
+    if(!drill.feedback)drillPanel.querySelector('input')?.focus();
+  });
+  drillPanel.addEventListener('click',e=>{
+    const action=e.target.closest('[data-drill]')?.dataset.drill;
+    if(!action)return;
+    if(action==='retry'||action==='restart'){
+      startDrill(action==='retry'?drill.wrong:words);renderDictation(drillPanel);return;
+    }
+    const message=drillPanel.querySelector('[data-audio]');
+    if(!window.speechSynthesis){message.textContent='设备未提供朗读，可展开提示练习拼写。';return;}
+    const voice=new SpeechSynthesisUtterance(drill.queue[drill.index].word);
+    voice.lang='en-US';voice.rate=action==='slow'?0.65:0.9;
+    const us=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='en-us');
+    if(us)voice.voice=us;
+    voice.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))message.textContent='朗读暂不可用，可展开提示继续。';};
+    speechSynthesis.cancel();speechSynthesis.speak(voice);
+  });
   function renderMistakes(panel) { const m=state.mistakes; panel.innerHTML='<h2>错题本</h2>'+(m.length?'<p>最近 '+m.length+' 条待改正记录。</p><div class="mistake-list">'+m.slice(-30).reverse().map(x=>'<article><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p><small>'+esc(new Date(x.at).toLocaleString('zh-CN'))+'</small></article>').join('')+'</div><button data-clear-mistakes>清空错题本</button>':'<p class="empty">还没有错题。完成模拟题后，答错或未答的题目会自动收录在这里。</p>'); }
   function renderDashboard(panel) { const dates=Object.keys(state.sessions); const learned=Object.keys(state.reviews).length; const reviewed=Object.values(state.reviews).filter(x=>x.last).length; panel.innerHTML='<h2>学习统计</h2><div class="stat-grid"><article><strong>'+learned+'</strong><span>已开始词汇</span></article><article><strong>'+due().length+'</strong><span>待复习</span></article><article><strong>'+state.mistakes.length+'</strong><span>错题记录</span></article><article><strong>'+dates.length+'</strong><span>学习日期</span></article></div><p class="privacy-note">这些统计来自本浏览器的本地记录，不会上传到服务器。</p>'; }
   function renderArchive(panel){panel.innerHTML='<h2>历史归档</h2><p><a href="./index.html">11 月 28 日 · 第二期</a>　<a href="./day001.html">11 月 27 日 · 第一期</a></p>';}
