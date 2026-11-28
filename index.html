@@ -84,7 +84,7 @@ blockquote{border-left:4px solid #198268;padding:1em;margin:0}mark{background:#f
       <h1>第二期 · 从观测到证据</h1>
       <p>阅读、逐句双语、词汇、听写、间隔复习与错题，全部保存在你的浏览器中。</p>
     </section>
-    <p id="resume-study"></p><nav class="v3-nav" aria-label="学习功能"><button data-v3-view="learn" aria-pressed="true">今日学习</button><button data-v3-view="library">个人词库</button><button data-v3-view="review">间隔复习 <span data-due-count></span></button><button data-v3-view="dictation">单词听写</button><button data-v3-view="mistakes">错题本</button><button data-v3-view="dashboard">学习统计</button><button data-v3-view="archive">历史归档</button><button data-v3-view="backup">数据备份</button></nav>
+    <p id="resume-study"></p><p><a href="./supplement-2026-11-28.html">11 月 28 日补充强化练习</a></p><nav class="v3-nav" aria-label="学习功能"><button data-v3-view="learn" aria-pressed="true">今日学习</button><button data-v3-view="library">个人词库</button><button data-v3-view="review">间隔复习 <span data-due-count></span></button><button data-v3-view="dictation">单词听写</button><button data-v3-view="mistakes">错题本</button><button data-v3-view="dashboard">学习统计</button><button data-v3-view="archive">历史归档</button><button data-v3-view="backup">数据备份</button></nav>
     <section class="v3-panel" data-v3-panel="learn"><div class="study"><div id="ielts-daily">
 
   <label class="form-label topic-label">选择篇目 <select class="form-select" data-topic></select></label>
@@ -95,7 +95,7 @@ blockquote{border-left:4px solid #198268;padding:1em;margin:0}mark{background:#f
     <button class="btn" type="button" data-mode="quiz">做题</button>
     <button class="btn" type="button" data-mode="tips">长难句与写作口语</button>
   </div>
-  <section data-body></section>
+  <form class="lookup"><label>篇内查词 <input required maxlength="80" placeholder="输入单词或短语"></label> <button>查询</button><div role="status"></div></form><section data-body></section>
 </div>
 <style>
 #ielts-daily { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; overflow-wrap:anywhere }
@@ -485,5 +485,5 @@ libraryPanel.addEventListener('click',e=>{
  if(location.hash==='#continue'&&previous?.file===here)requestAnimationFrame(()=>scrollTo(0,previous.y||0));
  for(const type of ['click','input','change'])lesson.addEventListener(type,checkpoint);
  let timer;window.addEventListener('scroll',()=>{if(!lesson.closest('[hidden]')){clearTimeout(timer);timer=setTimeout(checkpoint,250);}});
- })();</script></body>
+ })();</script><script>(()=>{const f=document.querySelector('.lookup'),field=f.querySelector('input'),out=f.querySelector('[role=status]'),data=JSON.parse(document.querySelector('#ielts-daily-data').textContent);document.addEventListener('selectionchange',()=>{const s=getSelection(),v=s.toString().trim();if(s.anchorNode?.parentElement?.closest('[data-body]')&&/^[a-z][a-z ’'-]{0,79}$/i.test(v))field.value=v});f.onsubmit=e=>{e.preventDefault();const q=field.value.trim().toLowerCase();if(!q)return;const w=data.vocab.flat().find(v=>v[0].toLowerCase()===q);out.replaceChildren();if(w){const p=document.createElement('p');p.textContent=w[0]+' /'+w[1]+'/ '+w[2]+' '+w[3]+' · '+w[4];out.append(p)}const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.href='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(q.replaceAll(' ','-'));a.textContent='在 Cambridge Dictionary 查询 '+q;out.append(a)}})()</script></body>
 </html>

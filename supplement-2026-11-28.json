@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-28",
+  "version": 1,
+  "items": [
+    {
+      "id": 1,
+      "group": "词义识别",
+      "prompt": "In “an accurate outline”, does outline mean a plan or an outer shape?",
+      "answer": "An outer shape.",
+      "explanation": "海岸篇 A：图上描的是岛的外缘，未涉及计划。"
+    },
+    {
+      "id": 2,
+      "group": "词义识别",
+      "prompt": "In “the proportions differ”, what is being compared in the bead example?",
+      "answer": "The shares of heavy and light beads.",
+      "explanation": "尘埃篇 B：比较组成比例，不是珠子总数。"
+    },
+    {
+      "id": 3,
+      "group": "词义识别",
+      "prompt": "What makes an old handwritten label legible?",
+      "answer": "Its letters can be recognised.",
+      "explanation": "观测篇 G：字迹能辨认，与内容好不好懂是两回事。"
+    },
+    {
+      "id": 4,
+      "group": "词义识别",
+      "prompt": "Does plausible mean proved or reasonably believable?",
+      "answer": "Reasonably believable.",
+      "explanation": "尘埃篇 B：证据相容的解释仍可能有多个。"
+    },
+    {
+      "id": 5,
+      "group": "固定搭配",
+      "prompt": "Complete: The editor traced the outline ___ the island.",
+      "answer": "of",
+      "explanation": "the outline of something 表示某物的轮廓。"
+    },
+    {
+      "id": 6,
+      "group": "固定搭配",
+      "prompt": "Complete: One mixture differs ___ the other in composition.",
+      "answer": "from",
+      "explanation": "differ from 引出比较对象，in 引出差异维度。"
+    },
+    {
+      "id": 7,
+      "group": "固定搭配",
+      "prompt": "Complete: Treat comparisons made from different viewpoints ___ caution.",
+      "answer": "with",
+      "explanation": "with caution 表示谨慎地，是方式状语。"
+    },
+    {
+      "id": 8,
+      "group": "固定搭配",
+      "prompt": "Complete: The usefulness of the record depends ___ the survival of the notes.",
+      "answer": "on",
+      "explanation": "depend on 表示取决于。"
+    },
+    {
+      "id": 9,
+      "group": "近义辨析",
+      "prompt": "Transparent or translucent: a sheet lets students see and trace every fine line beneath it.",
+      "answer": "Transparent.",
+      "explanation": "透明材料能让人看清物体；半透明只保证透光。"
+    },
+    {
+      "id": 10,
+      "group": "近义辨析",
+      "prompt": "Observation or inference: “The distant ice must have had a distinctive composition.”",
+      "answer": "Inference.",
+      "explanation": "关于远古冰的判断需要由现存样本推导。"
+    },
+    {
+      "id": 11,
+      "group": "近义辨析",
+      "prompt": "Precision or accuracy: a faulty ruler gives the same wrong reading on every trial. Which property can still be high?",
+      "answer": "Precision.",
+      "explanation": "重复读数接近可体现高精密度；偏离真值说明准确度不足。"
+    },
+    {
+      "id": 12,
+      "group": "近义辨析",
+      "prompt": "Boundary or border: which is the broader term for the edge of a changing habitat?",
+      "answer": "Boundary.",
+      "explanation": "boundary 可指生态范围；border 在地理语境中常指行政或国家边界。"
+    },
+    {
+      "id": 13,
+      "group": "语法与长难句",
+      "prompt": "Rewrite using an if-clause: Give both groups the earlier photograph and they can compare the outlines.",
+      "answer": "If both groups are given the earlier photograph, they can compare the outlines.",
+      "explanation": "祈使句加 and 可表达条件；被动语态保留“收到照片”的角色。"
+    },
+    {
+      "id": 14,
+      "group": "语法与长难句",
+      "prompt": "Correct the verb: Whether the beach lasts depend on later conditions.",
+      "answer": "Whether the beach lasts depends on later conditions.",
+      "explanation": "whether 从句整体作单数主语。"
+    },
+    {
+      "id": 15,
+      "group": "语法与长难句",
+      "prompt": "Explain the role of that in “the reasoning that connects them”.",
+      "answer": "It introduces a relative clause and is its subject.",
+      "explanation": "that 回指 reasoning；connects 的主语是 reasoning。"
+    },
+    {
+      "id": 16,
+      "group": "语法与长难句",
+      "prompt": "Rewrite without claiming certainty: The unusual sample proves the hypothesis.",
+      "answer": "The unusual sample supports the hypothesis.",
+      "explanation": "support 保留证据强度；prove 属更强断言。"
+    },
+    {
+      "id": 17,
+      "group": "语法与长难句",
+      "prompt": "Join with although: The two observers agree today. Their accounts may differ during a storm.",
+      "answer": "Although the two observers agree today, their accounts may differ during a storm.",
+      "explanation": "让步从句承认当前一致，主句限定推广范围。"
+    },
+    {
+      "id": 18,
+      "group": "语法与长难句",
+      "prompt": "Correct the tense: By the time the wall was removed, students have recorded its shadow for years.",
+      "answer": "By the time the wall was removed, students had recorded its shadow for years.",
+      "explanation": "以过去拆墙为参照点，更早累积的观测用过去完成时。"
+    },
+    {
+      "id": 19,
+      "group": "阅读迁移",
+      "prompt": "Coast C: Both pairs receive only the later photograph. Which comparison becomes impossible?",
+      "answer": "A comparison of the coastline before and after the change.",
+      "explanation": "同一时刻的照片可以描边，但没有早期基准。"
+    },
+    {
+      "id": 20,
+      "group": "阅读迁移",
+      "prompt": "Coast D–E: Why keep a dated dotted line on the next map?",
+      "answer": "It lets readers distinguish the previous coastline from the current one.",
+      "explanation": "日期给旧轮廓加上时间参照；虚线区分两个时期。"
+    },
+    {
+      "id": 21,
+      "group": "阅读迁移",
+      "prompt": "Dust B: If both sacks had identical bead proportions, would the handful favour either sack on this evidence alone?",
+      "answer": "No. That composition would be equally consistent with both mixtures.",
+      "explanation": "鉴别力取决于两种解释预测不同的结果。"
+    },
+    {
+      "id": 22,
+      "group": "阅读迁移",
+      "prompt": "Dust D: Improve this museum label: “This grain was picked up in the Kuiper Belt.”",
+      "answer": "Collected in Earth's atmosphere, this grain offers evidence about material beyond Neptune.",
+      "explanation": "地点分成采集地点与推断涉及的区域，不把推断写成采样事实。"
+    },
+    {
+      "id": 23,
+      "group": "阅读迁移",
+      "prompt": "Dust E–F: Why might a new sample weaken an explanation?",
+      "answer": "Its composition might fit a competing explanation better.",
+      "explanation": "可检验的解释必须容许新证据改变判断。"
+    },
+    {
+      "id": 24,
+      "group": "阅读迁移",
+      "prompt": "Record C: Which would better test a seasonal explanation: yesterday’s entry or entries from the same season across many years? Why?",
+      "answer": "The same-season entries, because they show whether the pattern recurs.",
+      "explanation": "单次相邻观测很难识别逐年重复的季节规律。"
+    },
+    {
+      "id": 25,
+      "group": "阅读迁移",
+      "prompt": "Record D–E: Why record both time and location when observers compare notes?",
+      "answer": "A change of place or observation time could account for an apparent difference.",
+      "explanation": "控制比较条件才有助于分辨真实变化与观测安排变化。"
+    },
+    {
+      "id": 26,
+      "group": "阅读迁移",
+      "prompt": "Record F–H: Give one reason to fund a search guide instead of a display.",
+      "answer": "A guide helps later researchers locate observations made under comparable conditions.",
+      "explanation": "题目要求说明资料可检索性的价值，其他有文本依据的表达也可。"
+    },
+    {
+      "id": 27,
+      "group": "写作",
+      "prompt": "Task 2：Should public institutions spend more on keeping scientific records accessible? Write a 90–120-word body paragraph with a claim, mechanism, example and limitation.",
+      "answer": "Accessible records can make an old measurement useful to a new reader. A date alone tells a researcher when a lake was observed, but a note about the observer’s position also helps explain why two descriptions differ. A searchable archive can bring those details together when a student compares one season with another. Funding such an archive can therefore improve the quality of later comparisons. Its value, however, depends on the quality of the notes that were kept in the first place. A better search tool cannot supply a location that nobody recorded.",
+      "explanation": "自评：是否说明“如何有用”？是否写出经费无法弥补的限制？"
+    },
+    {
+      "id": 28,
+      "group": "口语",
+      "prompt": "Part 3：When should people change their minds about a scientific explanation? Speak for 45–60 seconds. Use one example and one qualification.",
+      "answer": "I think people should reconsider an explanation when new evidence helps distinguish it from another one. Imagine two bags with different mixtures of beads. A handful from one bag may favour one explanation, but it cannot settle the question on its own. If another sample points the other way, I would first ask how it was collected. If the method was comparable, I would take the new result seriously and reconsider my first judgment.",
+      "explanation": "自评：有观点、例证、限制各一项；可替换例子，无须背诵。"
+    }
+  ],
+  "dictation": [
+    "inference",
+    "transparent",
+    "precision",
+    "A dated outline records a moment in time."
+  ]
+}
