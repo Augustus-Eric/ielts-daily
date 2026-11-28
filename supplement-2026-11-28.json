@@ -68,9 +68,9 @@
     {
       "id": 10,
       "group": "近义辨析",
-      "prompt": "Observation or inference: “The distant ice must have had a distinctive composition.”",
+      "prompt": "Observation or inference: “The grain was collected here, but its composition suggests that a distant ice reservoir existed.” Classify the claim about the reservoir.",
       "answer": "Inference.",
-      "explanation": "关于远古冰的判断需要由现存样本推导。"
+      "explanation": "取样地点有直接记录；关于储库的结论由样本组成推导。suggests 表示支持一种解释，仍保留不确定性。"
     },
     {
       "id": 11,
@@ -180,9 +180,9 @@
     {
       "id": 26,
       "group": "阅读迁移",
-      "prompt": "Record F–H: Give one reason to fund a search guide instead of a display.",
-      "answer": "A guide helps later researchers locate observations made under comparable conditions.",
-      "explanation": "题目要求说明资料可检索性的价值，其他有文本依据的表达也可。"
+      "prompt": "Record F–H: A school wants to compare lake conditions across ten winters. Its archive can fund either a display of the latest image or a guide that indexes images by date and observation point. Choose one and name a question it would help the students answer.",
+      "answer": "Choose the guide. Students could ask whether winter images taken from the same landing place show a recurring pattern.",
+      "explanation": "拿到分的关键是把选择、可检索的条件和具体研究问题连起来。“The guide is useful” 缺少这一因果链。"
     },
     {
       "id": 27,
